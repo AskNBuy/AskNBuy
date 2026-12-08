@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AskNBuy – Ask first. Buy smart.</title>
+<meta property="og:title" content="AskNBuy – Ask first. Buy smart."><meta property="og:type" content="website"><meta name="theme-color" content="#2B3BFF"><meta name="description" content="Honest answers to the questions you have before you buy. Phones, earbuds, fashion and more.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%2314142B%22/%3E%3Cg%20transform%3D%22translate%284%200%29%22%3E%3Cpath%20d%3D%22M6%2020a12%2012%200%200%201%2012-12h20a12%2012%200%200%201%2012%2012v14a12%2012%200%200%201-12%2012H26l-10%2010v-10a12%2012%200%200%201-10-12z%22%20fill%3D%22%23FFE45C%22/%3E%3Cpath%20d%3D%22M13%2017h4l4%2015h17l3-11H19%22%20fill%3D%22none%22%20stroke%3D%22%2314142B%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%2314142B%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%2314142B%22/%3E%3C/g%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2B3BFF; --ink:#14142B; --paper:#F6F6FB; --lemon:#FFE45C; --coral:#FF6B5E; --mint:#1FB57A; --line:#DADAEA;
+  --font:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{background:var(--blue);color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;font-size:1.5rem;text-decoration:none;letter-spacing:-.02em}
+.logo-svg{height:40px;width:auto;display:block}.logo-svg.foot{height:36px}
+nav a.link{text-decoration:none;font-weight:600;margin-left:20px}
+nav a.link:hover{text-decoration:underline}
+
+/* Hero */
+.hero{padding:48px 0 80px}
+.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1;letter-spacing:-.04em;font-weight:800;max-width:11ch}
+.typed{display:block;margin-top:28px;background:var(--lemon);color:var(--ink);padding:16px 20px;border-radius:22px 22px 22px 4px;font-weight:600;font-size:clamp(1.1rem,2.6vw,1.5rem);max-width:640px;min-height:3.6em}
+.typed::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--ink);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{margin-top:22px;max-width:46ch;font-size:1.15rem;opacity:.92}
+.cta{display:inline-block;margin-top:26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px}
+.cta:hover{background:#000}
+
+/* Browse */
+main{padding:56px 0 24px}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;line-height:1.1}
+.sub{color:#555570;margin-top:8px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px;align-items:center}
+.search{flex:1 1 260px;padding:13px 18px;border:2px solid var(--ink);border-radius:999px;font:inherit;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:600;border:2px solid var(--ink);background:transparent;padding:8px 16px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* Q&A list */
+.qa{background:#fff;border:2px solid var(--ink);border-radius:20px;margin-bottom:14px;overflow:hidden}
+.qa button.q{all:unset;box-sizing:border-box;width:100%;display:flex;gap:14px;justify-content:space-between;align-items:center;padding:20px 22px;cursor:pointer;font-weight:700;font-size:1.2rem;line-height:1.3}
+.qa button.q:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.plus{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lemon);display:grid;place-items:center;font-size:1.4rem;transition:transform .2s}
+.qa.open .plus{transform:rotate(45deg)}
+.a{display:none;padding:0 22px 22px;border-top:1px dashed var(--line)}
+.qa.open .a{display:block}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px}
+.verdict{font-weight:800;padding:4px 14px;border-radius:999px;color:#fff}
+.v-yes{background:var(--mint)} .v-no{background:var(--coral)} .v-maybe{background:var(--blue)}
+.price{font-weight:600;color:#555570}
+.a p{max-width:62ch}
+.buy{display:inline-block;margin-top:16px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px}
+.buy:hover{background:#1c29d6}
+.empty{padding:30px;text-align:center;border:2px dashed var(--line);border-radius:20px}
+
+/* Ask form */
+.ask{background:var(--ink);color:#fff;margin-top:56px;padding:56px 0}
+.ask form{display:grid;gap:12px;margin-top:22px;max-width:560px}
+.ask input,.ask textarea{font:inherit;padding:13px 16px;border-radius:14px;border:0;width:100%}
+.ask button{font:inherit;font-weight:700;background:var(--lemon);color:var(--ink);border:0;padding:14px;border-radius:999px;cursor:pointer}
+.ask label{font-weight:600}
+.note{margin-top:12px;color:var(--lemon);min-height:1.5em}
+
+footer{padding:34px 0 50px;font-size:.95rem;color:#555570}
+.disclosure{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+footer a{margin-right:16px}
+
+@media (prefers-reduced-motion:reduce){.typed::after{animation:none}html{scroll-behavior:auto}.plus{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="index.html" aria-label="AskNBuy home"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 64" role="img" aria-label="AskNBuy"><rect width="236" height="64" rx="16" fill="#14142B"/><g transform="translate(6 2)"><path d="M6 20a12 12 0 0 1 12-12h20a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12H26l-10 10v-10a12 12 0 0 1-10-12z" fill="#FFE45C"/><path d="M13 17h4l4 15h17l3-11H19" fill="none" stroke="#14142B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="38" r="2.6" fill="#14142B"/><circle cx="36" cy="38" r="2.6" fill="#14142B"/></g><text x="72" y="42" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="30" fill="#fff">Ask<tspan fill="#FFE45C">N</tspan>Buy</text></svg></a>
+      <div><a class="link" href="#questions">Questions</a><a class="link" href="#ask">Ask us</a></div>
+    </nav>
+    <section class="hero">
+      <h1>Ask first. Buy smart.</h1>
+      <span class="typed" id="typed" aria-live="off"></span>
+      <p>Straight answers to the questions you have before you spend. No hype, just what's worth your money.</p>
+      <a class="cta" href="#questions">Browse answers</a>
+    </section>
+  </div>
+</header>
+
+<main class="wrap" id="questions">
+  <h2>Questions people ask before buying</h2>
+  <p class="sub">Tap a question to see our honest answer.</p>
+
+  <div class="tools">
+    <input class="search" id="search" type="search" placeholder="Search a question or product" aria-label="Search questions">
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="list"></div>
+</main>
+
+<section class="ask" id="ask">
+  <div class="wrap">
+    <h2>Got a question we haven't answered?</h2>
+    <p style="margin-top:8px;opacity:.85">Send it in. We'll research it and add the answer here.</p>
+    <form id="askForm">
+      <label for="qtext">Your question</label>
+      <textarea id="qtext" rows="3" required placeholder="Is the XYZ phone worth it under ₹20,000?"></textarea>
+      <label for="qmail">Your email (optional)</label>
+      <input id="qmail" type="email" placeholder="you@example.com">
+      <button type="submit">Send my question</button>
+      <div class="note" id="note" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="margin-bottom:18px"><svg class="logo-svg foot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 64" role="img" aria-label="AskNBuy"><rect width="236" height="64" rx="16" fill="#14142B"/><g transform="translate(6 2)"><path d="M6 20a12 12 0 0 1 12-12h20a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12H26l-10 10v-10a12 12 0 0 1-10-12z" fill="#FFE45C"/><path d="M13 17h4l4 15h17l3-11H19" fill="none" stroke="#14142B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="38" r="2.6" fill="#14142B"/><circle cx="36" cy="38" r="2.6" fill="#14142B"/></g><text x="72" y="42" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="30" fill="#fff">Ask<tspan fill="#FFE45C">N</tspan>Buy</text></svg></div><div class="disclosure"><strong>Affiliate disclosure:</strong> Some links on AskNBuy are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. It never changes our honest answers.</div>
+    <a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="disclosure.html">Affiliate Disclosure</a><a href="contact.html">Contact</a>
+    <p style="margin-top:12px">© <span id="yr"></span> AskNBuy</p>
+  </div>
+</footer>
+
+<script>
+/* ========= EDIT HERE: your questions =========
+   category: any word you like (chips are created automatically)
+   verdict:  "yes", "no" or "maybe"
+   link:     paste your affiliate link (Amazon, Flipkart, Cuelinks...)
+   ============================================= */
+const QUESTIONS = [
+  { q:"Are budget earbuds under ₹2,000 worth buying?", category:"Audio", verdict:"yes", price:"₹1,299",
+    a:"Yes, if you want good everyday sound and a decent battery. Skip the cheapest ones for calls, as the mic quality is usually weak. Look for at least 20 hours of total battery and a water resistance rating.",
+    product:"Sample Earbuds Pro", link:"https://example.com/your-affiliate-link" },
+  { q:"Is a ₹15,000 phone enough for gaming?", category:"Phones", verdict:"maybe", price:"₹14,999",
+    a:"It depends on the games. Casual and mid-range games run fine. For heavy titles at high graphics, you'll see heat and lag. Check the processor and RAM (6 GB or more) before buying.",
+    product:"Sample Phone X", link:"https://example.com/your-affiliate-link" },
+  { q:"Should I buy a smartwatch just for fitness tracking?", category:"Wearables", verdict:"no", price:"₹2,499",
+    a:"For basic step counting, a ₹1,000 fitness band does the same job. A smartwatch is only worth it if you also want notifications, GPS or a bigger screen.",
+    product:"Sample Fitness Band", link:"https://example.com/your-affiliate-link" },
+  { q:"Are cotton oversized tees worth it for summer?", category:"Fashion", verdict:"yes", price:"₹699",
+    a:"Yes. Pick 100% cotton with a fabric weight around 180 to 220 GSM. It stays breathable and doesn't go see-through. Always check the size chart, since 'oversized' varies by brand.",
+    product:"Sample Oversized Tee", link:"https://example.com/your-affiliate-link" }
+];
+
+const list = document.getElementById('list');
+const chipsEl = document.getElementById('chips');
+const searchEl = document.getElementById('search');
+let activeCat = 'All';
+
+const verdictText = {yes:'Worth it', no:'Skip it', maybe:'It depends'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function buildChips(){
+  const cats = ['All', ...new Set(QUESTIONS.map(x => x.category))];
+  chipsEl.innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c===activeCat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+}
+
+function render(){
+  const term = searchEl.value.trim().toLowerCase();
+  const items = QUESTIONS.filter(x =>
+    (activeCat === 'All' || x.category === activeCat) &&
+    (x.q + ' ' + x.a + ' ' + x.product).toLowerCase().includes(term));
+  if(!items.length){
+    list.innerHTML = '<div class="empty">No answers yet. Ask us below and we\'ll add it!</div>';
+    return;
+  }
+  list.innerHTML = items.map((x,i) => `
+    <article class="qa">
+      <button class="q" aria-expanded="false" aria-controls="a${i}">
+        <span>${esc(x.q)}</span><span class="plus" aria-hidden="true">+</span>
+      </button>
+      <div class="a" id="a${i}">
+        <div class="meta">
+          <span class="verdict v-${esc(x.verdict)}">${verdictText[x.verdict] || ''}</span>
+          <span class="price">${esc(x.product)} · ${esc(x.price)}</span>
+        </div>
+        <p>${esc(x.a)}</p>
+        <a class="buy" href="${esc(x.link)}" target="_blank" rel="sponsored noopener noreferrer">See price and buy</a>
+      </div>
+    </article>`).join('');
+}
+
+list.addEventListener('click', e => {
+  const btn = e.target.closest('button.q');
+  if(!btn) return;
+  const card = btn.parentElement;
+  const open = card.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+});
+chipsEl.addEventListener('click', e => {
+  const c = e.target.closest('.chip');
+  if(!c) return;
+  activeCat = c.dataset.c; buildChips(); render();
+});
+searchEl.addEventListener('input', render);
+
+/* Ask form: opens the visitor's email app addressed to you.
+   Change the address below to your own. */
+const MY_EMAIL = 'your-email@example.com';
+document.getElementById('askForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = document.getElementById('qtext').value.trim();
+  const from = document.getElementById('qmail').value.trim();
+  const body = encodeURIComponent(q + (from ? '\n\nReply to: ' + from : ''));
+  window.location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent('New question for AskNBuy')}&body=${body}`;
+  document.getElementById('note').textContent = 'Thanks! Your email app should open so you can send it.';
+});
+
+/* Hero: types out sample questions */
+const samples = ["Is this phone worth it under ₹15,000?","Are these earbuds good for calls?","Should I wait for the sale?","Is the premium version worth the extra money?"];
+const typed = document.getElementById('typed');
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  typed.textContent = samples[0];
+}else{
+  let s = 0, c = 0, del = false;
+  (function tick(){
+    const word = samples[s];
+    typed.textContent = word.slice(0, c);
+    if(!del && c === word.length){ del = true; return setTimeout(tick, 1600); }
+    if(del && c === 0){ del = false; s = (s+1) % samples.length; }
+    c += del ? -1 : 1;
+    setTimeout(tick, del ? 25 : 55);
+  })();
+}
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+buildChips(); render();
+</script>
+</body>
+</html>
